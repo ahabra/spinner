@@ -1,0 +1,42 @@
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Example: center on screen */
+}
+
+.loader {
+  animation: spin 1s linear infinite; /* Animates the rotation of the entire SVG */
+  width: 120px;
+  height: 120px;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.path {
+  /* The stroke-dasharray creates a dash pattern */
+  stroke-dasharray: 310; /* A large number relative to the circle's circumference */
+  /* The stroke-dashoffset hides most of the dash initially */
+  stroke-dashoffset: 280;
+  /* Animates the offset to make the dash move around the circle */
+  animation: dash 2s ease-in-out infinite;
+}
+
+@keyframes dash {
+  0% {
+    stroke-dashoffset: 280;
+  }
+  50% {
+    stroke-dashoffset: 15; /* Makes the visible dash long */
+  }
+  100% {
+    stroke-dashoffset: 280;
+  }
+}

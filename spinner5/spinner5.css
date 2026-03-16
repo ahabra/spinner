@@ -1,0 +1,35 @@
+.grid {
+  display: grid; /* Enables CSS Grid layout */
+  grid-template-columns: 60px 60px 60px; /* Creates two columns of equal flexible width */
+  grid-template-rows: 60px 60px 60px; /* Creates two rows with automatic height */
+  gap: 10px; /* Adds space between grid items */
+}
+
+.grid-cell {
+  border: 1px solid black;
+}
+
+.animated {
+  animation-name: colorChange;
+  animation-duration: 1s; /* Total duration of the animation for one cycle */
+  animation-iteration-count: infinite; /* Loop the animation indefinitely */
+  animation-timing-function: linear; /* Consistent speed */
+}
+
+
+/* 2. Define the color change animation */
+@keyframes colorChange {
+  0% { background-color: white; }
+  10% { background-color: #000066; } 
+  20% { background-color: #000066; } 
+  30% { background-color: white; } 
+  100% { background-color: white; } 
+}
+
+/* 3. Apply staggered animation delays to each cell */
+/* Note: nth-child is the N'th in its parent, not in its selector */
+.animated:nth-child(2) { animation-delay: 0s; }
+.animated:nth-child(6) { animation-delay: 0.25s; }
+.animated:nth-child(8) { animation-delay: 0.5s; } 
+.animated:nth-child(4) { animation-delay: 0.75s; }
+
